@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { PostModel } from '../models/post.model';
+import { PostModel, PostResponse } from '../models/post.model';
+import { delay, Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -357,4 +358,38 @@ export class PostService {
       date: '2024-02-19',
     },
   ];
+
+  getPosts(search: string = '', cursor: string | null = null, limit: number = 6): Observable<PostResponse> {
+    const keyword = search.trim().toLowerCase();
+
+    const filteredPosts = this.posts.filter(post => {
+      const textForSearch = `${post.title} ${post.category} ${post.body}`;
+      return textForSearch.toLowerCase().includes(keyword);
+    });
+
+    let startIndex = 0;
+    if (cursor !== null) {
+      const cursorIndex = filteredPosts.findIndex(post => post.id === +cursor);
+      if (cursorIndex === -1) {
+        return of({
+          data: [],
+          nextCursor: null,
+          hasMore: false,
+        }).pipe(delay(400));
+      }
+      startIndex = cursorIndex + 1;
+    }
+
+    const data = filteredPosts.slice(startIndex, startIndex + limit);
+
+    const hasMore = startIndex + data.length < filteredPosts.length;
+    const nextCursor = hasMore && data.length > 0 ? String(data[data.length - 1].id) : null;
+    const response: PostResponse = {
+      data,
+      nextCursor,
+      hasMore
+    };
+
+    return of(response).pipe(delay(500));
+  }
 }
