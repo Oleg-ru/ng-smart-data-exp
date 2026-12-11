@@ -6,6 +6,4 @@ import { Component } from '@angular/core';
   templateUrl: './data-explorer.html',
   styleUrl: './data-explorer.css',
 })
-export class DataExplorer {
-
-}
+export class DataExplorer {}
