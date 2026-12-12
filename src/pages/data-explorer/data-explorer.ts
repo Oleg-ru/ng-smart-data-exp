@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-data-explorer',
@@ -6,4 +6,13 @@ import { Component } from '@angular/core';
   templateUrl: './data-explorer.html',
   styleUrl: './data-explorer.css',
 })
-export class DataExplorer {}
+export class DataExplorer {
+  data = signal(0);
+
+  getData() {
+    if (!this.data()) {
+      return 'Нет данных'
+    }
+    return this.data()
+  }
+}
