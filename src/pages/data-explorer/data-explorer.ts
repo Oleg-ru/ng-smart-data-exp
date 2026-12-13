@@ -1,4 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { PostService } from '../../services/post-service';
+import { PostModel } from '../../models/post.model';
+import { Subject } from 'rxjs';
+
+interface PageRequest {
+  search: string;
+  cursor: string | null;
+}
 
 @Component({
   selector: 'app-data-explorer',
@@ -7,12 +15,20 @@ import { Component, signal } from '@angular/core';
   styleUrl: './data-explorer.css',
 })
 export class DataExplorer {
-  data = signal(0);
+  private postService = inject(PostService);
+  private destroyRef = inject(DestroyRef);
 
-  getData() {
-    if (!this.data()) {
-      return 'Нет данных'
-    }
-    return this.data()
-  }
+  posts = signal<PostModel[]>([]);
+  loading = signal(false);
+  error = signal('');
+  searchTerm = signal('');
+  nextCursor = signal<string | null>(null);
+  hasMore = signal(false);
+  currentPage = signal(1);
+
+  private cursorHistory: (string | null)[] = [];
+  private currentCursor: string | null = null;
+
+  private searchSubject = new Subject<string>();
+  private requestSubject = new Subject<PageRequest>();
 }
