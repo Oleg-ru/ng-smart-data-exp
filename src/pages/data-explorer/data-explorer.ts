@@ -1,7 +1,8 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { PostService } from '../../services/post-service';
 import { PostModel } from '../../models/post.model';
-import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, Subject } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface PageRequest {
   search: string;
@@ -31,4 +32,30 @@ export class DataExplorer {
 
   private searchSubject = new Subject<string>();
   private requestSubject = new Subject<PageRequest>();
+
+  constructor() {
+    this.searchSubject
+      .pipe(
+        debounceTime(300),
+        map((value) => value.trim()),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((search) => {
+        this.searchTerm.set(search);
+        this.cursorHistory = [];
+        this.currentCursor = null;
+        this.currentPage.set(1);
+
+        this.loadPage(search, null);
+      });
+  }
+
+  onSearch(value: string) {
+    this.searchSubject.next(value);
+  }
+
+  loadPage(search: string, cursor: string | null) {
+
+  };
 }
