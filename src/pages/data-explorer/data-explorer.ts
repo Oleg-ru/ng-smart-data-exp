@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { PostService } from '../../services/post-service';
 import { PostModel } from '../../models/post.model';
-import { debounceTime, distinctUntilChanged, map, Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, Subject, switchMap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface PageRequest {
@@ -49,6 +49,15 @@ export class DataExplorer {
 
         this.loadPage(search, null);
       });
+
+    this.requestSubject.pipe(
+      switchMap(request => {
+        this.loading.set(true);
+        this.error.set('');
+
+        return this.postService.getPosts(request.search, request.cursor, 6);
+      })
+    )
   }
 
   onSearch(value: string) {
