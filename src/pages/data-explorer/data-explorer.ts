@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { PostService } from '../../services/post-service';
 import { PostModel } from '../../models/post.model';
 import { catchError, debounceTime, distinctUntilChanged, finalize, map, of, pipe, Subject, switchMap, tap } from 'rxjs';
@@ -15,7 +15,7 @@ interface PageRequest {
   templateUrl: './data-explorer.html',
   styleUrl: './data-explorer.css',
 })
-export class DataExplorer {
+export class DataExplorer implements OnInit {
   private postService = inject(PostService);
   private destroyRef = inject(DestroyRef);
 
@@ -50,36 +50,42 @@ export class DataExplorer {
         this.loadPage(search, null);
       });
 
-    this.requestSubject.pipe(
-      switchMap(request => {
-        this.loading.set(true);
-        this.error.set('');
+    this.requestSubject
+      .pipe(
+        switchMap((request) => {
+          this.loading.set(true);
+          this.error.set('');
 
-        return this.postService.getPosts(request.search, request.cursor, 6).pipe(
-          tap(response => {
-            this.posts.set(response.data);
-            this.nextCursor.set(response.nextCursor);
-            this.hasMore.set(response.hasMore);
-          }),
-          catchError(()=> {
-            this.error.set('Unable to load posts. Please try again.');
-            this.posts.set([]);
-            this.nextCursor.set(null);
-            this.hasMore.set(false);
+          return this.postService.getPosts(request.search, request.cursor, 6).pipe(
+            tap((response) => {
+              this.posts.set(response.data);
+              this.nextCursor.set(response.nextCursor);
+              this.hasMore.set(response.hasMore);
+            }),
+            catchError(() => {
+              this.error.set('Unable to load posts. Please try again.');
+              this.posts.set([]);
+              this.nextCursor.set(null);
+              this.hasMore.set(false);
 
-            return of({
-              data: [],
-              nextCursor: null,
-              hasMore: false
-            });
-          }),
-          finalize(() => {
-            this.loading.set(false);
-          })
-        )
-      }),
-      takeUntilDestroyed(this.destroyRef)
-    )
+              return of({
+                data: [],
+                nextCursor: null,
+                hasMore: false,
+              });
+            }),
+            finalize(() => {
+              this.loading.set(false);
+            }),
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe();
+  }
+
+  ngOnInit() {
+    this.loadPage('', null);
   }
 
   onSearch(value: string) {
@@ -87,6 +93,6 @@ export class DataExplorer {
   }
 
   loadPage(search: string, cursor: string | null) {
-
-  };
+    this.requestSubject.next({ search, cursor });
+  }
 }
