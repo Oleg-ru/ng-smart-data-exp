@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { PostService } from '../../services/post-service';
 import { PostModel } from '../../models/post.model';
-import { debounceTime, distinctUntilChanged, map, Subject, switchMap } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, finalize, map, of, pipe, Subject, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface PageRequest {
@@ -55,8 +55,30 @@ export class DataExplorer {
         this.loading.set(true);
         this.error.set('');
 
-        return this.postService.getPosts(request.search, request.cursor, 6);
-      })
+        return this.postService.getPosts(request.search, request.cursor, 6).pipe(
+          tap(response => {
+            this.posts.set(response.data);
+            this.nextCursor.set(response.nextCursor);
+            this.hasMore.set(response.hasMore);
+          }),
+          catchError(()=> {
+            this.error.set('Unable to load posts. Please try again.');
+            this.posts.set([]);
+            this.nextCursor.set(null);
+            this.hasMore.set(false);
+
+            return of({
+              data: [],
+              nextCursor: null,
+              hasMore: false
+            });
+          }),
+          finalize(() => {
+            this.loading.set(false);
+          })
+        )
+      }),
+      takeUntilDestroyed(this.destroyRef)
     )
   }
 
