@@ -107,4 +107,16 @@ export class DataExplorer implements OnInit {
 
     this.loadPage(this.searchTerm(), this.currentCursor);
   }
+
+  previousPage() {
+    if (this.currentPage() === 1 || this.loading()) {
+      return;
+    }
+
+    const previousCursor = this.cursorHistory.pop() ?? null;
+    this.currentCursor = previousCursor;
+    this.currentPage.update(page => page - 1);
+    
+    this.loadPage(this.searchTerm(), previousCursor);
+  }
 }
