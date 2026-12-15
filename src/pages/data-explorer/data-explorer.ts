@@ -95,4 +95,16 @@ export class DataExplorer implements OnInit {
   loadPage(search: string, cursor: string | null) {
     this.requestSubject.next({ search, cursor });
   }
+
+  nextPage() {
+    if (!this.hasMore() || this.loading()) {
+      return;
+    }
+
+    this.cursorHistory.push(this.currentCursor);
+    this.currentCursor = this.nextCursor();
+    this.currentPage.update(page => page + 1);
+
+    this.loadPage(this.searchTerm(), this.currentCursor);
+  }
 }
