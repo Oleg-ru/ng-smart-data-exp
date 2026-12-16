@@ -12,6 +12,14 @@
              (input)="onSearch(searchInput.value)"
              class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3">
     </div>
-
+    @if (loading()) {
+      <div class="rounded-lg bg-white p-8 text-center shadow-sm">
+        <p class="text-blue-600 font-medium">Loading Posts...</p>
+      </div>
+    } @else if (error()) {
+        <div class="rounded-lg bg-red-50 p-8 text-center shadow-sm">
+            <p class="text-red-600 font-medium">{{error()}}</p>
+        </div>
+    }
   </div>
 </div>
