@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { PostService } from '../../services/post-service';
 import { PostModel } from '../../models/post.model';
-import { catchError, debounceTime, distinctUntilChanged, finalize, map, of, pipe, Subject, switchMap, tap } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, finalize, map, of, Subject, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface PageRequest {
