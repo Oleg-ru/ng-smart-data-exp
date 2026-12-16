@@ -116,7 +116,7 @@ export class DataExplorer implements OnInit {
     const previousCursor = this.cursorHistory.pop() ?? null;
     this.currentCursor = previousCursor;
     this.currentPage.update(page => page - 1);
-    
+
     this.loadPage(this.searchTerm(), previousCursor);
   }
 }
