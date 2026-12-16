@@ -20,6 +20,21 @@
         <div class="rounded-lg bg-red-50 p-8 text-center shadow-sm">
             <p class="text-red-600 font-medium">{{error()}}</p>
         </div>
+    } @else if (posts().length > 0) {
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        @for (post of posts(); track post.id) {
+          <div class="rounded-lg bg-white p-6 shadow-sm">
+            <p class="text-blue-600 font-medium">{{post.title}}</p>
+            <p class="mt-2 text-slate-600">{{post.body}}</p>
+            <p class="mt-2 text-slate-400">{{post.date}}</p>
+            <p class="mt-2 text-slate-400">{{post.category}}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="rounded-lg bg-white p-8 text-center shadow-sm">
+        <p class="text-slate-600">No posts found.</p>
+      </div>
     }
   </div>
 </div>
