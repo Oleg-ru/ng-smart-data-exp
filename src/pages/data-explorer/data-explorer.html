@@ -36,5 +36,21 @@
         <p class="text-slate-600">No posts found.</p>
       </div>
     }
+    <div class="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <p class="text-sm font-medium text-slate-600">Page: {{currentPage()}}</p>
+
+      <div class="flex gap-3">
+        <button (click)="previousPage()"
+                [disabled]="currentPage() === 1 || loading()"
+                class="rounded-lg bg-blue-500 px-4 py-2 text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+          Previous
+        </button>
+        <button (click)="nextPage()"
+                [disabled]="!hasMore() || loading()"
+                class="rounded-lg bg-blue-500 px-4 py-2 text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+          Next
+        </button>
+      </div>
+    </div>
   </div>
 </div>
