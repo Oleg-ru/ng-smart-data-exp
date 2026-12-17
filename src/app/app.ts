@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { DataExplorer } from '../pages/data-explorer/data-explorer';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [DataExplorer],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
