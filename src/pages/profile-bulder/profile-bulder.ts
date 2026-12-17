@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-profile-bulder',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './profile-bulder.html',
   styleUrl: './profile-bulder.css',
 })
