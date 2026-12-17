@@ -1,0 +1,9 @@
+.link-active {
+  &::after {
+    content: ' 👈';
+  }
+
+  &::before {
+    content: '👉 ';
+  }
+}
