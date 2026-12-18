@@ -28,6 +28,15 @@
                  placeholder="Enter your designation"
                  class="mt-1 block w-full border border-state-2 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2 bg-state-100 text-state-800 placeholder-state-400">
         </div>
+        <!--Profile Image-->
+        <div>
+          <label for="profileImage" class="block text-sm font-medium text-state-700">Profile Image</label>
+          <input type="url"
+                 id="profileImage"
+                 [(ngModel)]="profileImage"
+                 placeholder="Enter your avatar URL"
+                 class="mt-1 block w-full border border-state-2 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2 bg-state-100 text-state-800 placeholder-state-400">
+        </div>
       </div>
     </div>
   </div>
