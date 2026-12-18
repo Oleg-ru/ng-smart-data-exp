@@ -9,10 +9,11 @@ import { FormsModule } from '@angular/forms';
 })
 export class ProfileBulder {
   firstProfile = {
-    name: '',
-    designation: '',
-    bio: '',
-    profileImage: '',
+    name: 'Oleg',
+    designation: 'Frontend developer',
+    bio: 'I am a software developer.',
+    profileImage:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG_5khnqJFRwrrfh7DVrh1V3m2-Ix1LLrk8zSzlQVdK2R6TxYot7Neg9E&s=10',
   };
 
   name = '';
@@ -20,7 +21,7 @@ export class ProfileBulder {
   profileImage = '';
   designation = '';
 
-  constructor() {
+  ngOnInit() {
     this.addedDefaultProfile();
   }
   addedDefaultProfile() {
